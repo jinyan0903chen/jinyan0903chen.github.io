@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" font-family="Georgia, 'Times New Roman', serif">
+  <title>Interactive real-time flow map of tourists across the Greater Bay Area</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F2A44"/><stop offset="1" stop-color="#141B2E"/>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E07A5F"/><stop offset="1" stop-color="#F2CC8F"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#F2CC8F" stop-opacity=".55"/><stop offset="1" stop-color="#F2CC8F" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#FAF6EC" stroke-opacity=".05"/>
+    </pattern>
+    <style>
+      .land{fill:#2B3859;stroke:#3D4C72;stroke-width:1}
+      .base{fill:none;stroke:url(#flow);stroke-linecap:round;opacity:.28}
+      .run{fill:none;stroke:#F6DDB0;stroke-linecap:round;stroke-dasharray:2 14;animation:move 2.4s linear infinite}
+      .r2{animation-duration:3.2s}.r3{animation-duration:4s}
+      @keyframes move{to{stroke-dashoffset:-64}}
+      .pulse{animation:pulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+      .d1{animation-delay:.8s}.d2{animation-delay:1.6s}
+      @keyframes pulse{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+      .live{animation:blink 1.2s ease-in-out infinite}
+      @keyframes blink{50%{opacity:.25}}
+      .city{fill:#FAF6EC;font-size:11px}
+      .cn{fill:#FAF6EC;fill-opacity:.55;font-size:9px}
+      .lab{fill:#FAF6EC;fill-opacity:.7;font-size:9px;letter-spacing:.08em}
+    </style>
+  </defs>
+
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <rect width="600" height="400" fill="url(#grid)"/>
+
+  <!-- stylised land mass with the Pearl River estuary cut in -->
+  <path class="land" d="M30 60 Q120 30 230 48 Q330 30 430 58 Q520 60 575 100 L580 260 Q560 290 520 300
+    Q490 315 470 300 L455 292 Q440 300 420 292 L405 262 Q385 248 360 236 Q330 214 312 190
+    Q300 178 292 196 Q286 230 300 262 Q306 296 290 330 Q282 352 262 366 Q240 372 222 352
+    Q200 330 170 322 Q120 318 80 300 Q40 280 26 230 Z"/>
+  <!-- Lantau / HK islands -->
+  <path class="land" d="M420 312 Q440 304 462 312 Q470 322 452 328 Q432 330 420 322 Z"/>
+  <path class="land" d="M478 308 Q492 302 504 310 Q500 320 486 320 Z"/>
+
+  <text x="330" y="388" class="cn" letter-spacing="2">SOUTH CHINA SEA · 南海</text>
+
+  <!-- flows: faint wide base + moving particles on top -->
+  <g>
+    <!-- HK - Shenzhen -->
+    <path id="f1" class="base" stroke-width="7" d="M442 296 Q430 262 402 236"/>
+    <!-- Shenzhen - Guangzhou -->
+    <path id="f2" class="base" stroke-width="6" d="M402 236 Q350 160 252 112"/>
+    <!-- Guangzhou - Foshan -->
+    <path id="f3" class="base" stroke-width="5" d="M252 112 Q222 128 208 160"/>
+    <!-- HK - Macao (bridge) -->
+    <path id="f4" class="base" stroke-width="5" d="M442 296 Q360 352 268 346"/>
+    <!-- Macao - Zhuhai -->
+    <path id="f5" class="base" stroke-width="4" d="M268 346 Q262 330 276 314"/>
+    <!-- Zhuhai - Zhongshan -->
+    <path id="f6" class="base" stroke-width="3" d="M276 314 Q270 280 252 250"/>
+    <!-- Shenzhen - Dongguan -->
+    <path id="f7" class="base" stroke-width="3.5" d="M402 236 Q380 200 362 172"/>
+    <!-- Shenzhen - Huizhou -->
+    <path id="f8" class="base" stroke-width="2.5" d="M402 236 Q450 190 470 132"/>
+    <!-- Guangzhou - Zhaoqing -->
+    <path id="f9" class="base" stroke-width="2.5" d="M252 112 Q170 96 92 118"/>
+    <!-- Foshan - Jiangmen -->
+    <path id="f10" class="base" stroke-width="2.5" d="M208 160 Q178 200 172 250"/>
+    <!-- Shenzhen - Zhongshan (link) -->
+    <path id="f11" class="base" stroke-width="3" d="M402 236 Q330 238 252 250"/>
+    <!-- Guangzhou - Hong Kong express rail -->
+    <path id="f12" class="base" stroke-width="3" d="M252 112 Q380 140 442 296"/>
+  </g>
+  <g>
+    <use href="#f1" class="run" stroke-width="3"/>
+    <use href="#f2" class="run r2" stroke-width="2.6"/>
+    <use href="#f3" class="run" stroke-width="2.2"/>
+    <use href="#f4" class="run r2" stroke-width="2.4"/>
+    <use href="#f5" class="run" stroke-width="2"/>
+    <use href="#f6" class="run r3" stroke-width="1.8"/>
+    <use href="#f7" class="run" stroke-width="2"/>
+    <use href="#f8" class="run r3" stroke-width="1.6"/>
+    <use href="#f9" class="run r3" stroke-width="1.6"/>
+    <use href="#f10" class="run r2" stroke-width="1.6"/>
+    <use href="#f11" class="run r2" stroke-width="1.8"/>
+    <use href="#f12" class="run r3" stroke-width="1.8"/>
+  </g>
+
+  <!-- hotspots -->
+  <g>
+    <circle cx="442" cy="296" r="22" fill="url(#glow)"/>
+    <circle cx="402" cy="236" r="18" fill="url(#glow)"/>
+    <circle cx="252" cy="112" r="18" fill="url(#glow)"/>
+    <circle cx="268" cy="346" r="14" fill="url(#glow)"/>
+    <circle class="pulse" cx="442" cy="296" r="6" fill="none" stroke="#F2CC8F" stroke-width="1.5"/>
+    <circle class="pulse d1" cx="402" cy="236" r="6" fill="none" stroke="#F2CC8F" stroke-width="1.5"/>
+    <circle class="pulse d2" cx="252" cy="112" r="6" fill="none" stroke="#F2CC8F" stroke-width="1.5"/>
+    <circle class="pulse d1" cx="268" cy="346" r="5" fill="none" stroke="#F2CC8F" stroke-width="1.5"/>
+  </g>
+
+  <!-- city nodes -->
+  <g fill="#FAF6EC">
+    <circle cx="442" cy="296" r="5.5"/><circle cx="402" cy="236" r="5"/><circle cx="252" cy="112" r="5"/>
+    <circle cx="268" cy="346" r="4.5"/><circle cx="276" cy="314" r="3.5"/><circle cx="208" cy="160" r="3.5"/>
+    <circle cx="362" cy="172" r="3.5"/><circle cx="252" cy="250" r="3.5"/><circle cx="470" cy="132" r="3.5"/>
+    <circle cx="92" cy="118" r="3.5"/><circle cx="172" cy="250" r="3.5"/>
+  </g>
+  <g>
+    <text x="452" y="292" class="city">Hong Kong</text><text x="452" y="304" class="cn">香港</text>
+    <text x="412" y="232" class="city">Shenzhen</text><text x="412" y="244" class="cn">深圳</text>
+    <text x="260" y="104" class="city">Guangzhou</text><text x="260" y="92" class="cn">广州</text>
+    <text x="212" y="372" class="city">Macao</text><text x="248" y="372" class="cn">澳门</text>
+    <text x="284" y="318" class="city">Zhuhai</text>
+    <text x="150" y="160" class="city">Foshan</text>
+    <text x="370" y="168" class="city">Dongguan</text>
+    <text x="246" y="268" class="city" text-anchor="end">Zhongshan</text>
+    <text x="478" y="128" class="city">Huizhou</text>
+    <text x="52" y="108" class="city">Zhaoqing</text>
+    <text x="164" y="246" class="city" text-anchor="end">Jiangmen</text>
+  </g>
+
+  <!-- LIVE badge -->
+  <g transform="translate(22 22)">
+    <rect width="150" height="44" rx="3" fill="#141B2E" fill-opacity=".85" stroke="#FAF6EC" stroke-opacity=".15"/>
+    <circle class="live" cx="16" cy="16" r="4.5" fill="#E07A5F"/>
+    <text x="28" y="20" fill="#FAF6EC" font-size="11" letter-spacing=".14em">LIVE</text>
+    <text x="12" y="35" class="lab">TOURIST FLOWS · GBA</text>
+  </g>
+
+  <!-- mini dashboard -->
+  <g transform="translate(470 330)">
+    <rect width="112" height="54" rx="3" fill="#141B2E" fill-opacity=".85" stroke="#FAF6EC" stroke-opacity=".15"/>
+    <text x="10" y="15" class="lab">VISITORS / HOUR</text>
+    <g fill="#F2CC8F">
+      <rect x="10" y="38" width="7" height="8" opacity=".5"/><rect x="21" y="33" width="7" height="13" opacity=".55"/>
+      <rect x="32" y="29" width="7" height="17" opacity=".6"/><rect x="43" y="34" width="7" height="12" opacity=".65"/>
+      <rect x="54" y="26" width="7" height="20" opacity=".7"/><rect x="65" y="22" width="7" height="24" opacity=".8"/>
+      <rect x="76" y="27" width="7" height="19" opacity=".85"/><rect x="87" y="20" width="7" height="26" fill="#E07A5F"/>
+    </g>
+  </g>
+
+  <!-- legend -->
+  <g transform="translate(22 352)">
+    <line x1="0" y1="6" x2="26" y2="6" stroke="#E9A274" stroke-width="5" opacity=".6" stroke-linecap="round"/>
+    <text x="34" y="9" class="lab">FLOW VOLUME</text>
+    <circle cx="13" cy="24" r="4" fill="none" stroke="#F2CC8F"/>
+    <text x="34" y="27" class="lab">HOTSPOT</text>
+  </g>
+</svg>
