@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr Jinyan (Emily) Chen | Research</title>
+<meta name="description" content="Dr Jinyan (Emily) Chen, Research Assistant Professor at the School of Hotel and Tourism Management, The Hong Kong Polytechnic University. Research on tourism, AI and big data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF6EC;
+    --peach:#FCEFDC;
+    --ink:#1F2A44;
+    --text:#2E3447;
+    --muted:#6B6F7B;
+    --rule:#D9CDB8;
+    --accent:#A4493D;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    background:var(--cream);color:var(--text);
+    font-size:19px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,246,236,.94);backdrop-filter:blur(6px);
+    border-bottom:1px solid transparent;transition:border-color .3s;
+  }
+  header.scrolled{border-bottom-color:var(--rule)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+  .brand{font-size:21px;color:var(--muted);text-decoration:none;letter-spacing:.01em}
+  .brand:hover{color:var(--ink)}
+  .menu{display:flex;gap:34px;list-style:none}
+  .menu a{font-size:16px;text-decoration:none;color:var(--ink);position:relative;padding:4px 0}
+  .menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .25s}
+  .menu a:hover::after,.menu a.active::after{width:100%}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:32px;height:24px;position:relative}
+  .burger span{position:absolute;left:4px;right:4px;height:1px;background:var(--ink);transition:.25s}
+  .burger span:nth-child(1){top:6px}.burger span:nth-child(2){top:12px}.burger span:nth-child(3){top:18px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:40px;padding-bottom:100px}
+  .hero h1{
+    font-weight:400;color:var(--ink);
+    font-size:clamp(44px,7vw,84px);line-height:1.05;letter-spacing:-.01em;
+    margin-bottom:56px;
+  }
+  .hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:end}
+  .hero-text p{text-align:justify;margin-bottom:18px;font-size:18.5px}
+  .hero-text .role{font-style:italic;color:var(--muted);margin-bottom:26px;text-align:left}
+  .social{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px}
+  .social a{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+  .social a:hover{border-color:var(--ink)}
+  .pubs a.t{text-decoration:none;display:inline;background-image:linear-gradient(var(--ink),var(--ink));background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}
+  .pubs a.t:hover{background-size:100% 1px}
+  .pubs a.t::after{content:" \2197";font-size:.75em;color:var(--muted)}
+  details.all ol a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  details.all ol a:hover{border-color:var(--ink)}
+  .portrait{
+    aspect-ratio:4/3;width:100%;overflow:hidden;position:relative;
+    background:linear-gradient(135deg,#E9DFCB,#F4EAD8);
+  }
+  .portrait img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:58% 20%}
+  .portrait .ph{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:var(--muted);font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .portrait .ph b{font-weight:400;font-size:88px;letter-spacing:0;color:var(--ink);opacity:.25;line-height:1}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:72px}
+  .stat{padding:26px 8px;text-align:center}
+  .stat + .stat{border-left:1px solid var(--rule)}
+  .stat .n{font-size:44px;color:var(--ink);line-height:1.1}
+  .stat .l{font-size:15px;color:var(--muted);letter-spacing:.04em}
+
+  /* ---------- Sections ---------- */
+  section{padding:96px 0}
+  .peach{background:var(--peach)}
+  .sec-title{
+    font-weight:400;color:var(--ink);font-size:clamp(36px,4.6vw,56px);
+    line-height:1.1;margin-bottom:22px;
+  }
+  .sec-intro{max-width:760px;margin-bottom:64px;color:var(--text)}
+  .short-rule{width:34px;height:1px;background:var(--muted);margin:54px 0}
+
+  /* Projects */
+  .project{display:grid;grid-template-columns:4fr 7fr;gap:56px;align-items:center}
+  .project .thumb{aspect-ratio:4/3;background:#EADCC5;overflow:hidden}
+  .project .thumb svg{width:100%;height:100%;display:block}
+  .project .thumb a{display:block;width:100%;height:100%}
+  .project .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+  .project .thumb:hover img{transform:scale(1.04)}
+  .project .meta{font-size:16px;color:var(--muted);letter-spacing:.03em;margin-bottom:6px}
+  .project h3{font-weight:500;color:var(--ink);font-size:27px;line-height:1.25;margin-bottom:14px}
+  .project p{font-size:18px}
+  .project .team{font-size:16px;color:var(--muted);margin-top:12px;font-style:italic}
+
+  /* Publications */
+  .pub-links{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:44px}
+  .pill{
+    display:inline-block;padding:10px 22px;border:1px solid var(--ink);text-decoration:none;
+    font-size:16px;color:var(--ink);transition:.2s;background:none;cursor:pointer;font-family:inherit;
+  }
+  .pill:hover{background:var(--ink);color:var(--cream)}
+  .pubs{list-style:none;border-top:1px solid var(--rule)}
+  .pubs li{padding:22px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:80px 1fr;gap:24px}
+  .pubs .yr{color:var(--muted);font-size:17px;padding-top:2px}
+  .pubs .t{color:var(--ink);font-size:20px;line-height:1.35}
+  .pubs .a{font-size:16.5px;color:var(--muted);margin-top:4px}
+  .pubs .j{font-style:italic}
+  .pubs .badge{display:inline-block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-left:10px;font-style:normal}
+  .sub-h{font-weight:400;font-size:28px;color:var(--ink);margin:64px 0 18px}
+  details.all{margin-top:36px}
+  details.all summary{list-style:none;cursor:pointer}
+  details.all summary::-webkit-details-marker{display:none}
+  details.all ol{margin-top:32px;padding-left:24px;font-size:17px}
+  details.all ol li{margin-bottom:12px;padding-left:6px}
+
+  /* Teaching tiles */
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .tile{background:var(--cream);padding:34px 30px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;transition:background .25s}
+  .tile:hover{background:#fff}
+  .tile .code{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .tile h4{font-weight:500;font-size:23px;color:var(--ink);line-height:1.25;margin:10px 0}
+  .tile .d{font-size:16px;color:var(--muted)}
+  .awards{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .awards > div{border-top:1px solid var(--ink);padding-top:16px}
+  .awards .y{font-size:15px;color:var(--muted)}
+  .awards .w{font-size:19px;color:var(--ink)}
+  .awards .c{font-size:16px;font-style:italic}
+
+  /* Engagement */
+  .timeline{list-style:none}
+  .timeline li{display:grid;grid-template-columns:150px 1fr;gap:32px;padding:20px 0;border-bottom:1px solid var(--rule)}
+  .timeline li:first-child{border-top:1px solid var(--rule)}
+  .timeline .when{color:var(--muted);font-size:17px}
+  .timeline .what{color:var(--ink);font-size:20px}
+  .timeline .how{font-size:17px}
+  .talks{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 36px;margin-bottom:24px}
+  .talk-img{position:relative;aspect-ratio:4/5;overflow:hidden;margin-bottom:18px;
+    background:#E6D6BC repeating-linear-gradient(135deg,transparent 0 22px,rgba(31,42,68,.05) 22px 23px)}
+  .talk-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .8s ease}
+  .talk:hover .talk-img img{transform:scale(1.04)}
+  .talk-img.multi img{opacity:0;transition:opacity 1s ease,transform .8s ease}
+  .talk-img.multi img.on{opacity:1}
+  .talk-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;z-index:2}
+  .talk-dots button{width:8px;height:8px;border-radius:50%;border:1px solid #fff;background:transparent;padding:0;cursor:pointer}
+  .talk-dots button.on{background:#fff}
+  .talk-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--ink);opacity:.35;letter-spacing:.02em}
+  .talk-meta{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .talk h4{font-weight:500;font-size:22px;line-height:1.25;color:var(--ink);margin:6px 0 8px}
+  .talk p{font-size:16.5px;color:var(--muted)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:72px}
+  .two-col h3{font-weight:400;font-size:28px;color:var(--ink);margin-bottom:18px}
+  .plain{list-style:none}
+  .plain li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:17.5px;display:grid;grid-template-columns:104px 1fr;gap:12px}
+  .plain li > span:first-child{color:var(--muted)}
+
+  /* CV */
+  .cv-grid{display:grid;grid-template-columns:4fr 8fr;gap:64px}
+  .cv-side h4{font-weight:400;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .cv-side .blk{margin-bottom:40px}
+  .cv-side .blk p{font-size:17.5px}
+  .cv-side .blk p b{font-weight:500;color:var(--ink)}
+  .cv-body p{margin-bottom:20px;text-align:justify}
+
+  /* Contact / footer */
+  .collab{display:grid;grid-template-columns:4fr 8fr;gap:48px;padding:44px 0;border-top:1px solid var(--rule);align-items:start}
+  .collab:last-of-type{border-bottom:1px solid var(--rule)}
+  .collab h3{font-weight:500;font-size:26px;line-height:1.25;color:var(--ink);margin:8px 0 12px}
+  .collab p{font-size:17px}
+  .gallery{display:flex;gap:10px;width:100%}
+  .gallery .ph{display:block;padding:0;border:0;background:#E6D6BC;overflow:hidden;cursor:zoom-in;min-width:0}
+  .gallery .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+  .gallery .ph:hover img{transform:scale(1.04)}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,27,46,.92);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  .contact{border-top:1px solid var(--rule)}
+  .contact{text-align:center;padding:110px 0 90px}
+  .contact .sec-title{margin-bottom:30px}
+  .contact a.mail{font-size:26px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .contact a.mail:hover{border-color:var(--ink)}
+  .contact address{font-style:normal;margin-top:30px;color:var(--muted);font-size:17.5px}
+  footer{border-top:1px solid var(--rule);padding:28px 0;font-size:15px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  .up{
+    position:fixed;right:28px;bottom:28px;width:46px;height:46px;border:1px solid var(--ink);
+    background:var(--cream);display:flex;align-items:center;justify-content:center;
+    text-decoration:none;color:var(--ink);opacity:0;pointer-events:none;transition:.3s;z-index:40;
+  }
+  .up.show{opacity:1;pointer-events:auto}
+  .up:hover{background:var(--ink);color:var(--cream)}
+  .scroll-up{display:inline-block;margin-top:56px;font-size:15px;color:var(--muted);text-decoration:none;letter-spacing:.04em}
+  .scroll-up:hover{color:var(--ink)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .menu{
+      position:fixed;top:84px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);
+      border-bottom:1px solid var(--rule);max-height:0;overflow:hidden;transition:max-height .35s;
+    }
+    .menu.open{max-height:480px}
+    .menu li{border-top:1px solid var(--rule)}
+    .menu a{display:block;padding:16px 32px;font-size:18px}
+    .menu a::after{display:none}
+    .burger{display:block}
+    .burger.x span:nth-child(1){top:12px;transform:rotate(45deg)}
+    .burger.x span:nth-child(2){opacity:0}
+    .burger.x span:nth-child(3){top:12px;transform:rotate(-45deg)}
+    .hero-grid,.project,.cv-grid,.two-col,.collab{grid-template-columns:1fr;gap:32px}
+    .hero-grid .portrait{order:-1}
+    .tiles,.awards,.talks{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--rule)}
+  }
+  @media (max-width:600px){
+    body{font-size:18px}
+    .wrap{padding:0 20px}
+    section{padding:72px 0}
+    .tiles,.awards,.talks{grid-template-columns:1fr}
+    .pubs li,.timeline li{grid-template-columns:1fr;gap:4px}
+    .stat .n{font-size:36px}
+    .gallery{flex-wrap:wrap}
+    .gallery .ph{flex-basis:100%!important}
+    .hero-text p,.cv-body p{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body id="top">
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand">Jinyan (Emily) Chen</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#projects">Research Projects</a></li>
+      <li><a href="#publications">Select Publications</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#engagement">Engagement</a></li>
+      <li><a href="#collaboration">Collaboration</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="wrap hero">
+  <h1 class="reveal">Dr Jinyan (Emily) Chen</h1>
+  <div class="hero-grid">
+    <div class="hero-text reveal">
+      <p class="role">Research Assistant Professor<br>School of Hotel and Tourism Management<br>The Hong Kong Polytechnic University</p>
+      <p>Dr Jinyan (Emily) Chen works where tourism, artificial intelligence and big data meet. Her research uses AI, advanced analytics, social media data and large language models to reveal how tourists move, feel and decide &mdash; from multi-destination travel patterns to the spatial integration of mega-regions such as the Greater Bay Area.</p>
+      <p>She holds a PhD in Tourism Management and Computer Science from Griffith University, Australia, serves as Associate Editor of <i>Tourism Geographies</i> and sits on the Editorial Panel of the <i>Journal of Travel Research</i>.</p>
+      <div class="social">
+        <a href="https://scholar.google.com/citations?user=jY0azlkAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5z"/></svg>Google Scholar</a>
+        <a href="https://www.linkedin.com/in/jinyan-emily-chen-969000150/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+        <a href="mailto:jinyan.chen@polyu.edu.hk">Email</a>
+      </div>
+    </div>
+    <div class="portrait reveal">
+      <!-- Replace images/profile.jpg with your photo -->
+      <img src="images/profile.jpg" alt="Portrait of Dr Jinyan (Emily) Chen" onerror="this.style.display='none'">
+      <div class="ph"><b>JC</b>Photo coming soon</div>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="n">35</div><div class="l">Publications</div></div>
+    <div class="stat"><div class="n">19</div><div class="l">H-index</div></div>
+    <div class="stat"><div class="n">1,339</div><div class="l">Citations</div></div>
+    <div class="stat"><div class="n">HK$3.2M+</div><div class="l">Research grants</div></div>
+  </div>
+</div>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="peach">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Recent Research Projects</h2>
+    <p class="sec-intro reveal">Since joining PolyU, Emily has been awarded 12 research grants totalling over HK$3.2 million, including two Hong Kong General Research Fund (GRF) projects and an NSFC grant. Selected current projects:</p>
+
+    <article class="project reveal">
+      <div class="thumb" style="aspect-ratio:3/2"><a href="images/projects/grf-mega-region.jpg" target="_blank" rel="noopener"><img src="images/projects/grf-mega-region.jpg" alt="Map of the Guangdong&ndash;Hong Kong&ndash;Macao Greater Bay Area showing core cities and transport links" loading="lazy"></a>
+      </div>
+      <div>
+        <div class="meta">2026 &ndash; 2028 &nbsp;|&nbsp; Hong Kong Research Grants Council &ndash; GRF &nbsp;|&nbsp; Principal Investigator</div>
+        <h3>Enhancing Mega-Region Destination Development: Uncovering Spatial Integration through Tourist Travel Patterns</h3>
+        <p>Uses tourist travel patterns to measure how well the cities of a mega-region work together as one destination, and what this means for regional destination planning.</p>
+        <p class="team">With Prof Cathy Hsu, Prof Noam Shoval and Prof Bela Stantic &middot; HK$473,000</p>
+      </div>
+    </article>
+
+    <div class="short-rule"></div>
+
+    <article class="project reveal">
+      <div class="thumb" style="aspect-ratio:3/2;background:#1F2A44"><a href="images/projects/grf-flow-map.svg" target="_blank" rel="noopener"><img src="images/projects/grf-flow-map.svg" alt="Animated map of real-time tourist flows between Greater Bay Area cities" loading="lazy"></a>
+      </div>
+      <div>
+        <div class="meta">2027 &ndash; 2029 &nbsp;|&nbsp; Hong Kong Research Grants Council &ndash; GRF &nbsp;|&nbsp; Co-Investigator</div>
+        <h3>Developing an Interactive Flow Map for Real-Time Management of China&rsquo;s New Special Force Tourists across the Greater Bay Area</h3>
+        <p>Builds an interactive flow map that helps destination managers follow and respond to the movements of a new generation of Chinese tourists across the Greater Bay Area.</p>
+        <p class="team">Led by Prof Ben Iaquinto (HKU), with Dr Angie Luo &middot; HK$564,001</p>
+      </div>
+    </article>
+
+    <div class="short-rule"></div>
+
+    <article class="project reveal">
+      <div class="thumb" style="aspect-ratio:16/9;background:#0B1628"><a href="images/projects/genai-itinerary-trust.jpg" target="_blank" rel="noopener"><img src="images/projects/genai-itinerary-trust.jpg" alt="Can you trust AI to plan your trip? Verified, uncertain and hallucinated itinerary stops" loading="lazy"></a>
+      </div>
+      <div>
+        <div class="meta">2025 &ndash; 2027 &nbsp;|&nbsp; Mr and Mrs Chan Chak Fu Research Assistantship &nbsp;|&nbsp; Principal Investigator</div>
+        <h3>The Future of Travel Planning: How Trustworthy is Generative AI in Designing Personalized Itineraries?</h3>
+        <p>Examines when and why travellers trust itineraries written by generative AI, and where those recommendations fall short.</p>
+        <p class="team">With Dr KP Jonathan Lee and Prof Brent Moyle &middot; HK$150,000</p>
+      </div>
+    </article>
+
+    <div class="short-rule"></div>
+
+    <article class="project reveal">
+      <div class="thumb">
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <rect width="400" height="300" fill="#E6D6BC"/>
+          <g fill="#1F2A44" fill-opacity=".18">
+            <circle cx="120" cy="150" r="80"/><circle cx="220" cy="130" r="60"/><circle cx="290" cy="180" r="50"/>
+          </g>
+          <g fill="#A4493D"><circle cx="120" cy="150" r="5"/><circle cx="220" cy="130" r="5"/><circle cx="290" cy="180" r="5"/></g>
+          <path d="M120 150L220 130L290 180" stroke="#1F2A44" stroke-dasharray="4 5" fill="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="meta">2027 &ndash; 2030 &nbsp;|&nbsp; National Natural Science Foundation of China (NSFC) &nbsp;|&nbsp; Co-Investigator</div>
+        <h3>Host&ndash;Guest Negotiation and the Reconstruction of Public Space in Tourist Destinations from the Perspective of Platform Urbanism</h3>
+        <p>Explores how residents and visitors negotiate shared public space in destinations shaped by digital platforms.</p>
+        <p class="team">With Prof Xie Jia &middot; RMB 495,800</p>
+      </div>
+    </article>
+
+    <a href="#top" class="scroll-up">&uarr; Scroll up</a>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section id="publications">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Select Publications</h2>
+    <p class="sec-intro reveal">35 publications in tourism, artificial intelligence and big data analytics, with an H-index of 19 and 1,339 citations (as of September 2026). Since joining SHTM, 23 journal articles, including 7 in A* and 3 in A-ranked journals on the PolyU SHTM journal list.</p>
+
+    <div class="pub-links reveal">
+      <a class="pill" href="https://scholar.google.com/citations?user=jY0azlkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile &#8599;</a>
+    </div>
+    <ul class="pubs">
+      <li class="reveal"><div class="yr">2026</div><div>
+        <a class="t" href="https://www.sciencedirect.com/science/article/pii/S016073832600023X" target="_blank" rel="noopener">Slow travel, deep healing: Toward value-driven strategies for slow tourism</a>
+        <div class="a">Chen, J., Cai, D., Becken, S., &amp; Zhang, G. &mdash; <span class="j">Annals of Tourism Research</span></div></div></li>
+      <li class="reveal"><div class="yr">2026</div><div>
+        <a class="t" href="https://www.tandfonline.com/doi/abs/10.1080/10548408.2026.2695596" target="_blank" rel="noopener">Advancing AI in Tourism: A conceptual framework for high-impact research</a>
+        <div class="a">Stantic, B., Chen, J., &amp; Chon, K. &mdash; <span class="j">Journal of Travel &amp; Tourism Marketing</span></div></div></li>
+      <li class="reveal"><div class="yr">2025</div><div>
+        <a class="t" href="https://www.sciencedirect.com/science/article/pii/S0261517724001419" target="_blank" rel="noopener">Beyond static rankings: A tourist experience-driven approach to measure destination competitiveness</a>
+        <div class="a">Chen, J., Wu, J., Wang, D., &amp; Stantic, B. &mdash; <span class="j">Tourism Management</span>, 106, 105022</div></div></li>
+      <li class="reveal"><div class="yr">2024</div><div>
+        <a class="t" href="https://www.tandfonline.com/doi/abs/10.1080/14616688.2024.2341249" target="_blank" rel="noopener">Tracking tourist mobility in the big data era: Insights from data, theory, and future directions</a>
+        <div class="a">Chen, J., Shoval, N., &amp; Stantic, B. &mdash; <span class="j">Tourism Geographies</span>, 26(8), 1381&ndash;1411</div></div></li>
+      <li class="reveal"><div class="yr">2024</div><div>
+        <a class="t" href="https://www.sciencedirect.com/science/article/pii/S0261517724000591" target="_blank" rel="noopener">Tourism experiences co-created on social media</a>
+        <div class="a">Huang, Z. (Joy), Lin, M. S., &amp; Chen, J. &mdash; <span class="j">Tourism Management</span>, 105, 104940</div></div></li>
+      <li class="reveal"><div class="yr">2024</div><div>
+        <a class="t" href="https://www.sciencedirect.com/science/article/pii/S0278431924001488" target="_blank" rel="noopener">How to stay competitive: An innovative concept to assess business competitiveness using online restaurant reviews</a>
+        <div class="a">Wu, J., Chen, J., Yang, T., &amp; Zhao, N. &mdash; <span class="j">International Journal of Hospitality Management</span>, 122, 103836</div></div></li>
+      <li class="reveal"><div class="yr">2023</div><div>
+        <a class="t" href="https://journals.sagepub.com/doi/abs/10.1177/00472875221126433" target="_blank" rel="noopener">A sequential pattern mining approach to tourist movement: The case of a mega event</a>
+        <div class="a">Cheng, M., Jin, X., Wang, Y., Wang, X., &amp; Chen, J. &mdash; <span class="j">Journal of Travel Research</span>, 62(6), 1237&ndash;1256</div></div></li>
+      <li class="reveal"><div class="yr">2022</div><div>
+        <a class="t" href="https://www.sciencedirect.com/science/article/pii/S0160738322000226" target="_blank" rel="noopener">Assessing destination satisfaction by social media: An innovative approach using Importance-Performance Analysis</a>
+        <div class="a">Chen, J., Becken, S., &amp; Stantic, B. &mdash; <span class="j">Annals of Tourism Research</span>, 93, 103371</div></div></li>
+      <li class="reveal"><div class="yr">2021</div><div>
+        <a class="t" href="https://www.sciencedirect.com/science/article/pii/S016073832030222X" target="_blank" rel="noopener">Using Weibo to track global mobility of Chinese visitors</a>
+        <div class="a">Chen, J., Becken, S., &amp; Stantic, B. &mdash; <span class="j">Annals of Tourism Research</span>, 89, 103078</div></div></li>
+      <li class="reveal"><div class="yr">2021</div><div>
+        <a class="t" href="https://www.tandfonline.com/doi/abs/10.1080/09669582.2020.1851699" target="_blank" rel="noopener">Climate crisis and flying: Social media analysis traces the rise of &ldquo;flightshame&rdquo;</a>
+        <div class="a">Becken, S., Friedl, H., Stantic, B., Connolly, R. M., &amp; Chen, J. &mdash; <span class="j">Journal of Sustainable Tourism</span>, 29(9), 1450&ndash;1469</div></div></li>
+    </ul>
+
+    <details class="all">
+      <summary><span class="pill">Full publication list (34) &darr;</span></summary>
+      <ol>
+        <li>Chen, J., Cai, D., Becken, S., &amp; Zhang, G. (2026). <a href="https://www.sciencedirect.com/science/article/pii/S016073832600023X" target="_blank" rel="noopener">Slow travel, deep healing: Toward value-driven strategies for slow tourism</a>. <i>Annals of Tourism Research</i>.</li>
+        <li>Stantic, B., Chen, J., &amp; Chon, K. (2026). <a href="https://www.tandfonline.com/doi/abs/10.1080/10548408.2026.2695596" target="_blank" rel="noopener">Advancing AI in tourism: A conceptual framework for high-impact research</a>. <i>Journal of Travel &amp; Tourism Marketing</i>.</li>
+        <li>Yang, T., Chen, J., &amp; Wu, J. (2026). <a href="https://www.sciencedirect.com/science/article/pii/S2212571X25000824" target="_blank" rel="noopener">Sustainable harmony: Exploring the impact of glamping attributes on tourist satisfaction through mixed text mining techniques</a>. <i>Journal of Destination Marketing &amp; Management</i>, 40, 101070.</li>
+        <li>Zhang, G., Chen, J., &amp; Cai, D. (2026). <a href="https://journals.sagepub.com/doi/abs/10.1177/13567667251410242" target="_blank" rel="noopener">From companionship to transformation: A longitudinal exploration of ritualised girlfriend getaway experiences</a>. <i>Journal of Vacation Marketing</i>.</li>
+        <li>Zhang, H., Zhang, W., &amp; Chen, J. (2026). <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/jtr.70173" target="_blank" rel="noopener">Private social media and well-being: DREAMA-based positive psychology interventions for hospitality employees</a>. <i>International Journal of Tourism Research</i>.</li>
+        <li>Chen, J., Wu, J., Wang, D., &amp; Stantic, B. (2025). <a href="https://www.sciencedirect.com/science/article/pii/S0261517724001419" target="_blank" rel="noopener">Beyond static rankings: A tourist experience-driven approach to measure destination competitiveness</a>. <i>Tourism Management</i>, 106, 105022.</li>
+        <li>Huang, Z. (Joy), Lin, M. S., &amp; Chen, J. (2024). <a href="https://www.sciencedirect.com/science/article/pii/S0261517724000591" target="_blank" rel="noopener">Tourism experiences co-created on social media</a>. <i>Tourism Management</i>, 105, 104940.</li>
+        <li>Chen, J., Shoval, N., &amp; Stantic, B. (2024). <a href="https://www.tandfonline.com/doi/abs/10.1080/14616688.2024.2341249" target="_blank" rel="noopener">Tracking tourist mobility in the big data era: Insights from data, theory, and future directions</a>. <i>Tourism Geographies</i>, 26(8), 1381&ndash;1411.</li>
+        <li>Chen, J., Shrestha, R. K., Gardiner, S., &amp; Vada, S. (2024). <a href="https://www.tandfonline.com/doi/abs/10.1080/10941665.2024.2398694" target="_blank" rel="noopener">#Dolphins: Communication and engagement in marine mammal tourism attractions</a>. <i>Asia Pacific Journal of Tourism Research</i>, 1&ndash;18.</li>
+        <li>Wu, J., Chen, J., Yang, T., &amp; Zhao, N. (2024). <a href="https://www.sciencedirect.com/science/article/pii/S0278431924001488" target="_blank" rel="noopener">How to stay competitive: An innovative concept to assess business competitiveness using online restaurant reviews</a>. <i>International Journal of Hospitality Management</i>, 122, 103836.</li>
+        <li>Zhang, G., Jian, X., Chen, J., &amp; Liu, Y. (2023). <a href="https://www.sciencedirect.com/science/article/pii/S1447677023001766" target="_blank" rel="noopener">Riding the storm: Understanding how peer-to-peer accommodation hosts manage role stress and the host-guest relationship</a>. <i>Journal of Hospitality and Tourism Management</i>, 57, 179&ndash;189.</li>
+        <li>Zhao, P., Ma, Z., Chen, J., Law, R., Zhang, Y., &amp; Liu, Y. (2023). <a href="https://www.tandfonline.com/doi/abs/10.1080/13683500.2022.2104696" target="_blank" rel="noopener">Depicting urban multi-scale tourist activity spaces using digital footprints for smart destinations</a>. <i>Current Issues in Tourism</i>, 26(18), 2965&ndash;2980.</li>
+        <li>Chen, J., Becken, S., &amp; Stantic, B. (2023). <a href="https://www.tandfonline.com/doi/abs/10.1080/13683500.2022.2089546" target="_blank" rel="noopener">Travel bubbles to maintain safe space for international travel during crisis &ndash; emotions reflected in Twitter posts</a>. <i>Current Issues in Tourism</i>, 26(15), 2479&ndash;2493.</li>
+        <li>Cheng, M., Jin, X., Wang, Y., Wang, X., &amp; Chen, J. (2023). <a href="https://journals.sagepub.com/doi/abs/10.1177/00472875221126433" target="_blank" rel="noopener">A sequential pattern mining approach to tourist movement: The case of a mega event</a>. <i>Journal of Travel Research</i>, 62(6), 1237&ndash;1256.</li>
+        <li>Gardiner, S., Chen, J., Abreu Novais, M., Dupr&eacute;, K., &amp; Castley, J. G. (2023). <a href="https://www.mdpi.com/2075-4698/13/6/138" target="_blank" rel="noopener">Analyzing and leveraging social media disaster communication of natural hazards: Community sentiment and messaging regarding the Australian 2019/20 bushfires</a>. <i>Societies</i>, 13(6), 138.</li>
+        <li>Mandal, R., Chen, J., Becken, S., &amp; Stantic, B. (2023). <a href="https://www.worldscientific.com/doi/abs/10.1142/S2196888822500269" target="_blank" rel="noopener">Tweets topic classification and sentiment analysis based on transformer-based language models</a>. <i>Vietnam Journal of Computer Science</i>, 10(02), 117&ndash;134.</li>
+        <li>Chen, B., Stantic, B., &amp; Chen, J. (2022). <a href="https://link.springer.com/chapter/10.1007/978-3-031-26889-2_39" target="_blank" rel="noopener">Age prediction of social media users: Case study on robots in hospitality</a>. <i>International Conference on Robot Intelligence Technology and Applications</i>, 426&ndash;437.</li>
+        <li>Chen, J., Becken, S., &amp; Stantic, B. (2022). <a href="https://www.sciencedirect.com/science/article/pii/S2666957922000477" target="_blank" rel="noopener">Harnessing social media to understand tourist travel patterns in multi-destinations</a>. <i>Annals of Tourism Research Empirical Insights</i>, 3(2), 100079.</li>
+        <li>Chen, J., Becken, S., &amp; Stantic, B. (2022). <a href="https://www.emerald.com/tr/article-abstract/77/4/1219/381100" target="_blank" rel="noopener">Harnessing social media to understand tourist mobility: The role of information technology and big data</a>. <i>Tourism Review</i>, 77(4), 1219&ndash;1233.</li>
+        <li>Chen, J., Becken, S., &amp; Stantic, B. (2022). <a href="https://www.sciencedirect.com/science/article/pii/S0160738322000226" target="_blank" rel="noopener">Assessing destination satisfaction by social media: An innovative approach using Importance-Performance Analysis</a>. <i>Annals of Tourism Research</i>, 93, 103371.</li>
+        <li>Becken, S., Stantic, B., Chen, J., &amp; Connolly, R. M. (2022). <a href="https://www.sciencedirect.com/science/article/pii/S0969699721001381" target="_blank" rel="noopener">Twitter conversations reveal issue salience of aviation in the broader context of climate change</a>. <i>Journal of Air Transport Management</i>, 98, 102157.</li>
+        <li>Becken, S., Friedl, H., Stantic, B., Connolly, R. M., &amp; Chen, J. (2021). <a href="https://www.tandfonline.com/doi/abs/10.1080/09669582.2020.1851699" target="_blank" rel="noopener">Climate crisis and flying: Social media analysis traces the rise of &ldquo;flightshame&rdquo;</a>. <i>Journal of Sustainable Tourism</i>, 29(9), 1450&ndash;1469.</li>
+        <li>Chen, J., Becken, S., &amp; Stantic, B. (2021). <a href="https://www.sciencedirect.com/science/article/pii/S016073832030222X" target="_blank" rel="noopener">Using Weibo to track global mobility of Chinese visitors</a>. <i>Annals of Tourism Research</i>, 89, 103078.</li>
+        <li>Mandal, R., Chen, J., Becken, S., &amp; Stantic, B. (2021). <a href="https://link.springer.com/chapter/10.1007/978-3-030-73280-6_27" target="_blank" rel="noopener">Empirical study of tweets topic classification using transformer-based language models</a>. <i>Intelligent Information and Database Systems: 13th Asian Conference, ACIIDS 2021</i>.</li>
+        <li>Yang, E. C. L., Hayes, M., Chen, J., Riot, C., &amp; Khoo-Lattimore, C. (2020). <a href="https://journals.humankinetics.com/view/journals/ijsc/13/4/article-p670.xml" target="_blank" rel="noopener">A social media analysis of the gendered representations of female and male athletes during the 2018 Commonwealth Games</a>. <i>International Journal of Sport Communication</i>, 13(4), 670&ndash;695.</li>
+        <li>Prentice, C., Chen, J., &amp; Stantic, B. (2020). <a href="https://www.sciencedirect.com/science/article/pii/S0969698920309176" target="_blank" rel="noopener">Timed intervention in COVID-19 and panic buying</a>. <i>Journal of Retailing and Consumer Services</i>, 57, 102203.</li>
+        <li>Chen, J., Becken, S., &amp; Stantic, B. (2020). <a href="https://search.informit.org/doi/abs/10.3316/informit.046694244599501" target="_blank" rel="noopener">Identifying Chinese tourists&rsquo; travel patterns in Australia from Weibo posts</a>. <i>CAUTHE 2020: 20/20 Vision</i>, 122&ndash;129.</li>
+        <li>Chen, J., Becken, S., &amp; Stantic, B. (2019). <a href="https://www.academia.edu/download/89842279/pdf.pdf" target="_blank" rel="noopener">Lexicon-based Chinese language sentiment analysis method</a>. <i>Computer Science and Information Systems</i>, 16(2), 639&ndash;655.</li>
+        <li>Becken, S., Connolly, R. M., Chen, J., &amp; Stantic, B. (2019). <a href="https://www.sciencedirect.com/science/article/pii/S157495411830150X" target="_blank" rel="noopener">A hybrid is born: Integrating collective sensing, citizen science and professional monitoring of the environment</a>. <i>Ecological Informatics</i>, 52, 35&ndash;45.</li>
+        <li>Li, H., Jadidi, Z., Chen, J., &amp; Jo, J. (2019). <a href="https://link.springer.com/chapter/10.1007/978-3-319-78452-6_25" target="_blank" rel="noopener">The use of machine learning for correlation analysis of sentiment and weather data</a>. <i>Robot Intelligence Technology and Applications</i>, 291&ndash;298.</li>
+        <li>Chen, J., Becken, S., &amp; Stantic, B. (2018). <a href="https://dl.acm.org/doi/abs/10.1145/3227609.3227680" target="_blank" rel="noopener">Sentiment analytics of Chinese social media posts</a>. <i>Proceedings of the 8th International Conference on Web Intelligence, Mining and Semantics</i>, 1&ndash;7.</li>
+        <li>Chen, J., Becken, S., &amp; Stantic, B. (2017). <a href="https://link.springer.com/chapter/10.1007/978-3-319-66379-1_12" target="_blank" rel="noopener">Connecting social media data with observed hybrid data for environmental monitoring</a>. <i>International Symposium on Intelligent and Distributed Computing</i>, 125&ndash;135.</li>
+        <li>Becken, S., Stantic, B., Chen, J., Alaei, A. R., &amp; Connolly, R. M. (2017). <a href="https://www.sciencedirect.com/science/article/pii/S0301479717306734" target="_blank" rel="noopener">Monitoring the environment and human sentiment on the Great Barrier Reef: Assessing the potential of collective sensing</a>. <i>Journal of Environmental Management</i>, 203, 87&ndash;97.</li>
+        <li>Chen, J., Becken, S., &amp; Stantic, B. (2016). Citizen science &ndash; exploring tourists&rsquo; observations on microblogs as a tool to monitor environmental change. <i>Making an Impact: Creating Constructive Conversations</i>, University of Surrey conference.</li>
+      </ol>
+    </details>
+
+
+    <a href="#top" class="scroll-up">&uarr; Scroll up</a>
+  </div>
+</section>
+
+<!-- ================= TEACHING ================= -->
+<section id="teaching" class="peach">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Teaching</h2>
+    <p class="sec-intro reveal">Emily teaches research methods, big data analytics and artificial intelligence in hospitality and tourism at undergraduate and postgraduate levels, bringing research-led insight and hands-on data work into the classroom. She is one of four members of the planning committee for PolyU&rsquo;s new MSc in Artificial Intelligence in Hospitality.</p>
+
+    <div class="tiles reveal">
+      <div class="tile"><div><div class="code">HTM594 &middot; New</div><h4>Big Data Analytics and Intelligence in Hospitality</h4></div><div class="d">MSc in AI in Hospitality &middot; from 2026/27</div></div>
+      <div class="tile"><div><div class="code">HTM3205</div><h4>Analysing and Interpreting Research</h4></div><div class="d">Undergraduate &middot; ~100 students a year &middot; 2022&ndash;2026</div></div>
+      <div class="tile"><div><div class="code">HTM4367</div><h4>Data Visualization Analytics in the Hospitality and Tourism Industry</h4></div><div class="d">Undergraduate &middot; 2023</div></div>
+      <div class="tile"><div><div class="code">Winter School</div><h4>Social Media and Big Data Analytics: From Basic Concepts to Applications</h4></div><div class="d">Full-day workshop &middot; students &amp; industry &middot; 2023&ndash;2027</div></div>
+      <div class="tile"><div><div class="code">Griffith University</div><h4>Big Data Analytics and Social Media</h4></div><div class="d">Undergraduate &middot; 2019&ndash;2021</div></div>
+      <div class="tile"><div><div class="code">Griffith University</div><h4>Information System Foundation</h4></div><div class="d">Undergraduate &middot; 2020&ndash;2021</div></div>
+    </div>
+
+    <h3 class="sub-h reveal">Teaching Innovation Awards</h3>
+    <div class="awards reveal">
+      <div><div class="y">2023 &middot; PolyU</div><div class="w">First Prize, co-created learning short video</div><div class="c">&lsquo;Wine education &ndash; MSc in International Wine Management&rsquo;</div></div>
+      <div><div class="y">2022 &middot; PolyU</div><div class="w">Most Creative Video Award (Gold)</div><div class="c">&lsquo;I am still learning, are you?&rsquo;</div></div>
+      <div><div class="y">2022 &middot; PolyU</div><div class="w">Most Inspiring Video Award (Bronze)</div><div class="c">&lsquo;A day of online study&rsquo;</div></div>
+    </div>
+
+    <a href="#top" class="scroll-up">&uarr; Scroll up</a>
+  </div>
+</section>
+
+<!-- ================= ENGAGEMENT ================= -->
+<section id="engagement">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Industry &amp; Academic Engagement</h2>
+    <p class="sec-intro reveal">Emily works with hospitality operators, destination authorities, professional associations and government agencies so that research on AI, digital transformation and tourist mobility reaches practice.</p>
+
+    <ul class="timeline">
+      <li class="reveal"><div class="when">Oct 2026</div><div><div class="what">50th HATA Annual Overseas Convention</div><div class="how">Co-developing a Greater Bay Area travel guide with the Hong Kong Association of Travel Agents and leading SHTM students to the convention.</div></div></li>
+      <li class="reveal"><div class="when">Aug 2026</div><div><div class="what">PolyU-Zibo Technology and Innovation Research Institute</div><div class="how">Strategic engagement with Zibo officials on regional tourism resources and destination management.</div></div></li>
+      <li class="reveal"><div class="when">Jun 2026</div><div><div class="what">Destination development field study, Enshi, Hubei</div><div class="how">Field research on building world-class destinations, with local tourism and transport officials.</div></div></li>
+      <li class="reveal"><div class="when">Apr 2026</div><div><div class="what">Rosewood Day Challenge &mdash; Champion</div><div class="how">Team supervisor for a digital HR system proposal.</div></div></li>
+      <li class="reveal"><div class="when">May 2025</div><div><div class="what">3rd Global Conference on ESG in Hospitality, Phuket &mdash; Gold</div><div class="how">Supervised the winning student team: &ldquo;Smart Meters, Smart Savings: Boosting Energy Efficiency in Hotels&rdquo;.</div></div></li>
+      <li class="reveal"><div class="when">Nov 2024</div><div><div class="what">Four Seasons Hotel Hong Kong &mdash; Luxury marketing consultancy</div><div class="how">Invited by the General Manager to lead five SHTM master&rsquo;s students on a consultancy project.</div></div></li>
+      <li class="reveal"><div class="when">Oct 2022</div><div><div class="what">Four Seasons Hotel Hong Kong &mdash; Staff placement</div><div class="how">Industry attachment working with directors across hotel departments.</div></div></li>
+    </ul>
+
+    <h3 class="sub-h reveal">Recent Talks &amp; Visits</h3>
+    <div class="talks">
+      <article class="talk reveal">
+        <div class="talk-img"><img src="images/talks/2026-macao-1.jpg" alt="Presenting at the 2nd International Symposium on Regional Tourism Collaboration and Partnerships, Macao" loading="lazy" onerror="this.remove()"><img src="images/talks/2026-macao-2.jpg" alt="Opening slide: A New Era to Model Tourist Mobility: Spatial-Aware LLM" loading="lazy" onerror="this.remove()"><span class="talk-ph">Macao</span></div>
+        <div class="talk-meta">Nov 2026 &middot; Paper Presentation</div>
+        <h4>2nd International Symposium on Regional Tourism Collaboration and Partnerships</h4>
+        <p>Hengqin &amp; Macao &mdash; with the 2026 Greater Bay Area and China&ndash;ASEAN Tourism Research and Education Forum. Talk: &ldquo;A New Era to Model Tourist Mobility: Spatial-Aware LLM&rdquo;.</p>
+      </article>
+      <article class="talk reveal">
+        <div class="talk-img"><img src="images/talks/2026-chiang-rai-2.jpg" alt="Presenting at the One Belt One Road International Conference, Chiang Rai" loading="lazy" onerror="this.remove()"><img src="images/talks/2026-chiang-rai-1.jpg" alt="At the conference venue in Chiang Rai, Thailand" loading="lazy" onerror="this.remove()"><span class="talk-ph">Chiang Rai</span></div>
+        <div class="talk-meta">2026 &middot; Paper Presentation</div>
+        <h4>One Belt One Road One Tourism Conference</h4>
+        <p>Chiang Rai, Thailand &mdash; &ldquo;From Connectivity to Integration: Tracking Tourist Movement across the Greater Bay Area Mega-Region&rdquo;, with Prof Noam Shoval and Prof Bela Stantic.</p>
+      </article>
+      <article class="talk reveal">
+        <div class="talk-img"><img src="images/talks/2026-wuhan.jpg" alt="Annual Academic Conference of Tourism Geography &mdash; Wuhan" loading="lazy" onerror="this.remove()"><span class="talk-ph">Wuhan</span></div>
+        <div class="talk-meta">2026 &middot; Panel Speaker</div>
+        <h4>Annual Academic Conference of Tourism Geography</h4>
+        <p>Panels on &ldquo;Excellence in Research Publication&rdquo; and &ldquo;Digital Tourism&rdquo;.</p>
+      </article>
+      <article class="talk reveal">
+        <div class="talk-img"><img src="images/talks/2026-ulaanbaatar.jpg" alt="15th Asia Tourism Forum &mdash; Ulaanbaatar" loading="lazy" onerror="this.remove()"><span class="talk-ph">Ulaanbaatar</span></div>
+        <div class="talk-meta">2026 &middot; Paper &amp; Session Chair</div>
+        <h4>15th Asia Tourism Forum</h4>
+        <p>Presented work on psychological and physical distance in travel intention; chaired the cultural tourism session.</p>
+      </article>
+      <article class="talk reveal">
+        <div class="talk-img"><img src="images/talks/2026-hong-kong-genai.jpg" alt="GenAI and Pedagogical Innovation in Higher Education &mdash; Hong Kong" loading="lazy" onerror="this.remove()"><span class="talk-ph">Hong Kong</span></div>
+        <div class="talk-meta">2026 &middot; Invited Talk</div>
+        <h4>GenAI and Pedagogical Innovation in Higher Education</h4>
+        <p>Represented SHTM on how generative AI helps undergraduates formulate research questions.</p>
+      </article>
+      <article class="talk reveal">
+        <div class="talk-img"><img src="images/talks/2025-modul-vienna.jpg" alt="K.C. Wong Belt and Road Visiting Fellow &mdash; Vienna" loading="lazy" onerror="this.remove()"><span class="talk-ph">Vienna</span></div>
+        <div class="talk-meta">2025 &middot; Visiting Fellowship</div>
+        <h4>K.C. Wong Belt and Road Visiting Fellow</h4>
+        <p>MODUL University Vienna &mdash; research exchange with Prof Astrid Dickinger and a round table with PhD students.</p>
+      </article>
+      <article class="talk reveal">
+        <div class="talk-img"><img src="images/talks/2025-tashkent.jpg" alt="One Belt One Road One Tourism Conference &mdash; Tashkent" loading="lazy" onerror="this.remove()"><span class="talk-ph">Tashkent</span></div>
+        <div class="talk-meta">2025 &middot; Session Chair</div>
+        <h4>One Belt One Road One Tourism Conference</h4>
+        <p>Tourism Sub-Alliance meeting; supervised SHTM students presenting on Central Asia&rsquo;s nomadic legacy.</p>
+      </article>
+      <article class="talk reveal">
+        <div class="talk-img"><img src="images/talks/2024-hong-kong-impact.jpg" alt="IMPACT Conference &mdash; Hong Kong" loading="lazy" onerror="this.remove()"><span class="talk-ph">Hong Kong</span></div>
+        <div class="talk-meta">2024 &middot; Invited Presentation</div>
+        <h4>IMPACT Conference</h4>
+        <p>Tracking tourist mobility in the big data era: insights from data, theory and future directions.</p>
+      </article>
+    </div>
+
+    <div class="two-col">
+      <div class="reveal">
+        <h3>Editorial Service</h3>
+        <ul class="plain">
+          <li><span>2025 &ndash; now</span><span>Associate Editor, <i>Tourism Geographies</i></span></li>
+          <li><span>2025 &ndash; now</span><span>Editorial Panel, <i>Journal of Travel Research</i></span></li>
+          <li><span>2026</span><span>Special Issue Editor, <i>Journal of China Tourism Research</i></span></li>
+          <li><span>2023 &ndash; now</span><span>Editorial Board, <i>Tourism Geographies</i></span></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>Reviewing</h3>
+        <ul class="plain">
+          <li><span>2021 &ndash; now</span><span><i>Annals of Tourism Research</i></span></li>
+          <li><span>2022 &ndash; now</span><span><i>Tourism Management</i></span></li>
+          <li><span>2021 &ndash; now</span><span><i>International Journal of Hospitality Management</i>; <i>IJCHM</i></span></li>
+          <li><span>2021 &ndash; now</span><span><i>Current Issues in Tourism</i>, <i>JTTM</i>, <i>APJTR</i> and others</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <a href="#top" class="scroll-up">&uarr; Scroll up</a>
+  </div>
+</section>
+
+<!-- ================= COLLABORATION ================= -->
+<section id="collaboration" class="peach">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Social Engagement &amp; Industry Collaboration</h2>
+    <p class="sec-intro reveal">Taking research beyond the classroom &mdash; field studies with international partners, destination consultations with local governments, and dialogue with technology leaders shaping the future of tourism.</p>
+    <article class="collab reveal">
+      <div class="collab-text">
+        <div class="talk-meta">Greater Bay Area &middot; Field Study</div>
+        <h3>Hebrew University of Jerusalem Field Study in the Greater Bay Area</h3>
+        <p>Hosted and guided students and faculty from the Hebrew University of Jerusalem on a field study across the Greater Bay Area, from Guangzhou&rsquo;s urban landmarks to Shenzhen&rsquo;s theme-park landscapes, linking tourist mobility research to what students saw on the ground.</p>
+      </div>
+      <div class="gallery" style="max-width:calc(340px * 2.083)"><button class="ph" style="flex:1.333 1 0;aspect-ratio:1.333" data-full="images/engagement/huji-gba-2.jpg" aria-label="View photo: Students from the Hebrew University of Jerusalem at a briefing in Guangzhou"><img src="images/engagement/huji-gba-2.jpg" alt="Students from the Hebrew University of Jerusalem at a briefing in Guangzhou" loading="lazy"></button><button class="ph" style="flex:0.75 1 0;aspect-ratio:0.75" data-full="images/engagement/huji-gba-1.jpg" aria-label="View photo: With Hebrew University colleagues at Window of the World, Shenzhen"><img src="images/engagement/huji-gba-1.jpg" alt="With Hebrew University colleagues at Window of the World, Shenzhen" loading="lazy"></button></div>
+    </article>
+    <article class="collab reveal">
+      <div class="collab-text">
+        <div class="talk-meta">Jun 2026 &middot; Enshi, Hubei</div>
+        <h3>World-Class Destination Field Study &amp; Symposium</h3>
+        <p>Field studies on building world-class tourism destinations in Enshi, with discussions with senior officials from the Tourism Bureau, Transportation Bureau and local government on destination planning, tourism development and regional competitiveness.</p>
+      </div>
+      <div class="gallery" style="max-width:calc(340px * 2.833)"><button class="ph" style="flex:0.75 1 0;aspect-ratio:0.75" data-full="images/engagement/enshi-2.jpg" aria-label="View photo: Hot-air balloons at a cave destination in Enshi"><img src="images/engagement/enshi-2.jpg" alt="Hot-air balloons at a cave destination in Enshi" loading="lazy"></button><button class="ph" style="flex:0.75 1 0;aspect-ratio:0.75" data-full="images/engagement/enshi-1.jpg" aria-label="View photo: Field study team on a cliffside walkway in Enshi, Hubei"><img src="images/engagement/enshi-1.jpg" alt="Field study team on a cliffside walkway in Enshi, Hubei" loading="lazy"></button><button class="ph" style="flex:1.333 1 0;aspect-ratio:1.333" data-full="images/engagement/enshi-3.jpg" aria-label="View photo: Sharing field study findings at the symposium"><img src="images/engagement/enshi-3.jpg" alt="Sharing field study findings at the symposium" loading="lazy"></button></div>
+    </article>
+    <article class="collab reveal">
+      <div class="collab-text">
+        <div class="talk-meta">Shenzhen &middot; Industry Visit</div>
+        <h3>PolyU SHTM Delegation to Tencent</h3>
+        <p>Part of the PolyU School of Hotel and Tourism Management delegation to Tencent&rsquo;s headquarters in Shenzhen, exploring how digital platforms, AI and smart-city technology can shape the future of hospitality and tourism.</p>
+      </div>
+      <div class="gallery" style="max-width:calc(340px * 3.396)"><button class="ph" style="flex:1.896 1 0;aspect-ratio:1.896" data-full="images/engagement/tencent-1.jpg" aria-label="View photo: PolyU SHTM delegation at Tencent, Shenzhen"><img src="images/engagement/tencent-1.jpg" alt="PolyU SHTM delegation at Tencent, Shenzhen" loading="lazy"></button><button class="ph" style="flex:0.75 1 0;aspect-ratio:0.75" data-full="images/engagement/tencent-2.jpg" aria-label="View photo: Delegation selfie outside Tencent"><img src="images/engagement/tencent-2.jpg" alt="Delegation selfie outside Tencent" loading="lazy"></button><button class="ph" style="flex:0.75 1 0;aspect-ratio:0.75" data-full="images/engagement/tencent-3.jpg" aria-label="View photo: Live room camera view during the Tencent showroom visit"><img src="images/engagement/tencent-3.jpg" alt="Live room camera view during the Tencent showroom visit" loading="lazy"></button></div>
+    </article>
+    <a href="#top" class="scroll-up">&uarr; Scroll up</a>
+  </div>
+</section>
+
+<!-- ================= CV ================= -->
+<section id="cv">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Curriculum Vitae</h2>
+    <div class="pub-links reveal" style="margin-bottom:56px">
+      <!-- Put your CV PDF at files/ChenJinyan_CV.pdf -->
+      <!-- To enable: upload files/ChenJinyan_CV.pdf, then uncomment the link below -->
+      <!-- <a class="pill" href="files/ChenJinyan_CV.pdf" target="_blank" rel="noopener">Download full CV (PDF)</a> -->
+    </div>
+    <div class="cv-grid">
+      <div class="cv-side reveal">
+        <div class="blk"><h4>Current appointment</h4>
+          <p><b>2021 &ndash; now</b><br>Research Assistant Professor, School of Hotel and Tourism Management, The Hong Kong Polytechnic University</p></div>
+        <div class="blk"><h4>Previous appointments</h4>
+          <p><b>2020 &ndash; 2021</b><br>Research Fellow, Griffith Institute for Tourism / Big Data and Smart Analytics Lab, Griffith University</p>
+          <p style="margin-top:12px"><b>2016 &ndash; 2017</b><br>Research Assistant, Griffith Institute for Tourism, Griffith University</p></div>
+        <div class="blk"><h4>Education</h4>
+          <p><b>2021</b><br>PhD in Tourism Management and Computer Science, Griffith University, Australia</p></div>
+        <div class="blk"><h4>Fellowships</h4>
+          <p><b>2025</b> K.C. Wong Belt and Road Visiting Fellowship<br><b>2021 &ndash; now</b> Adjunct Fellow, Griffith Institute for Tourism</p></div>
+      </div>
+      <div class="cv-body reveal">
+        <p>Dr Jinyan (Emily) Chen&rsquo;s research sits at the intersection of tourism, artificial intelligence and big data. Drawing on AI, advanced analytics, big data and large language models, she studies tourist mobility and behaviour &mdash; how people travel across destinations, how they experience places, and how these patterns can inform destination planning and competitiveness.</p>
+        <p>She has published 35 works, including 23 journal articles since joining SHTM, in outlets such as <i>Annals of Tourism Research</i>, <i>Tourism Management</i>, <i>Journal of Travel Research</i> and <i>Tourism Geographies</i>. She has secured 12 research grants totalling more than HK$3.2 million, five of them as Principal Investigator, including a Hong Kong General Research Fund project on mega-region destination development.</p>
+        <p>Her teaching spans undergraduate and postgraduate programmes in research methods, big data analytics and AI, and she is developing a new course for PolyU&rsquo;s MSc in Artificial Intelligence in Hospitality. She also runs a Winter School workshop on social media and big data analytics for students and industry participants.</p>
+        <p>Beyond research and teaching, Emily works closely with industry &mdash; including a staff placement at Four Seasons Hotel Hong Kong and joint initiatives with the Hong Kong Association of Travel Agents on Greater Bay Area tourism. She serves as Resident Fellow in a PolyU Residential College, directs the university-wide Student Talent Show, and serves the discipline as Associate Editor of <i>Tourism Geographies</i> and member of the Editorial Panel of the <i>Journal of Travel Research</i>.</p>
+      </div>
+    </div>
+    <a href="#top" class="scroll-up">&uarr; Scroll up</a>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Contact</h2>
+    <a class="mail reveal" href="mailto:jinyan.chen@polyu.edu.hk">jinyan.chen@polyu.edu.hk</a>
+    <address class="reveal">
+      School of Hotel and Tourism Management<br>
+      The Hong Kong Polytechnic University<br>
+      Hung Hom, Kowloon, Hong Kong<br>
+      Tel: +852 3400 2294
+    </address>
+    <div class="social reveal" style="justify-content:center;margin-top:30px">
+      <a href="https://scholar.google.com/citations?user=jY0azlkAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5z"/></svg>Google Scholar</a>
+      <a href="https://www.linkedin.com/in/jinyan-emily-chen-969000150/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Jinyan (Emily) Chen</span>
+    <span>School of Hotel and Tourism Management, PolyU</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer"><img alt=""></div>
+
+<a href="#top" class="up" id="up" aria-label="Back to top">&uarr;</a>
+
+<script>
+  (function(){
+    var hdr=document.getElementById('hdr'),up=document.getElementById('up');
+    var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+    document.getElementById('yr').textContent=new Date().getFullYear();
+
+    function onScroll(){
+      var y=window.scrollY;
+      hdr.classList.toggle('scrolled',y>10);
+      up.classList.toggle('show',y>600);
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+    burger.addEventListener('click',function(){
+      var open=menu.classList.toggle('open');
+      burger.classList.toggle('x',open);
+      burger.setAttribute('aria-expanded',open);
+    });
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){menu.classList.remove('open');burger.classList.remove('x');burger.setAttribute('aria-expanded',false);});
+    });
+
+
+    // multi-photo talk cards: crossfade
+    document.querySelectorAll('.talk-img').forEach(function(box){
+      var imgs=[].slice.call(box.querySelectorAll('img'));
+      if(imgs.length<2)return;
+      box.classList.add('multi');
+      var i=0,dots=document.createElement('div');dots.className='talk-dots';
+      imgs.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label','Photo '+(k+1));b.onclick=function(){show(k);};dots.appendChild(b);});
+      box.appendChild(dots);
+      function show(k){i=k;imgs.forEach(function(im,j){im.classList.toggle('on',j===k);});[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===k);});}
+      show(0);
+      setInterval(function(){if(!box.matches(':hover'))show((i+1)%imgs.length);},4500);
+    });
+
+
+    // lightbox for collaboration galleries
+    var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
+    document.querySelectorAll('.gallery .ph').forEach(function(b){
+      b.addEventListener('click',function(){lbImg.src=b.dataset.full;lbImg.alt=b.querySelector('img').alt;lb.classList.add('open');});
+    });
+    lb.addEventListener('click',function(){lb.classList.remove('open');});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});
+
+    // reveal on scroll
+    var els=document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+      },{threshold:.12});
+      els.forEach(function(el){io.observe(el);});
+    } else { els.forEach(function(el){el.classList.add('in');}); }
+
+    // active nav link
+    var links=[].slice.call(menu.querySelectorAll('a'));
+    var secs=links.map(function(a){var id=a.getAttribute('href').slice(1);return id==='top'?null:document.getElementById(id);});
+    window.addEventListener('scroll',function(){
+      var pos=window.scrollY+140,idx=0;
+      secs.forEach(function(s,i){if(s&&s.offsetTop<=pos)idx=i;});
+      links.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+    },{passive:true});
+  })();
+</script>
+</body>
+</html>
